@@ -1,10 +1,6 @@
 import type {
   ContentBlockDetail,
   BlockType,
-  TextBlockData,
-  MediaBlockData,
-  FlashcardsBlockData,
-  TabsBlockData,
 } from "@core/domain/entities/ContentBlock.js";
 
 export interface CreateBlockInput {

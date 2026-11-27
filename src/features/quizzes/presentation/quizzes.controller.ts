@@ -12,7 +12,7 @@ const quizRepo = new PostgresQuizRepository();
 const enrollmentRepo = new PostgresEnrollmentRepository();
 const progressRepo = new PostgresProgressRepository();
 
-const startQuiz = makeStartQuiz(quizRepo, enrollmentRepo, progressRepo);
+const startQuiz = makeStartQuiz(quizRepo, enrollmentRepo);
 const submitQuiz = makeSubmitQuiz(quizRepo, enrollmentRepo, progressRepo);
 
 export const quizzesController = {

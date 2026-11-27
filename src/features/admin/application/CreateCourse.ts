@@ -1,5 +1,3 @@
-import type { AdminRepository } from "@core/ports/AdminRepository.js";
-import type { AdminCourseSummary } from "@core/domain/entities/Admin.js";
 import { query } from "@shared/config/db.js";
 import { DomainError } from "@core/domain/errors/DomainError.js";
 
@@ -12,15 +10,6 @@ export interface CreateCourseInput {
   status?: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   createdBy: number;
   sectionId: number;
-}
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 }
 
 export function makeCreateCourse() {

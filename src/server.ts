@@ -13,7 +13,7 @@ async function bootstrap() {
   const app = createApp();
 
   const server = app.listen(env.PORT, () => {
-    console.log(`🚀 Servidor en http://localhost:${env.PORT}`);
+    console.log(`🚀 Servidor escuchando en el puerto ${env.PORT}`);
     console.log(`📦 Entorno: ${env.NODE_ENV}`);
     console.log(`🌐 CORS permitido: ${env.CORS_ORIGIN}`);
   });

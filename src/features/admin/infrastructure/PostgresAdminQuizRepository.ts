@@ -13,7 +13,6 @@ import type {
   AdminQuestionType,
 } from "@core/domain/entities/AdminQuiz.js";
 import { query } from "@shared/config/db.js";
-import { NotFoundError } from "@core/domain/errors/NotFoundError.js";
 
 interface QuizRow {
   id: number;

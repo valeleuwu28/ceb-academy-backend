@@ -1,5 +1,4 @@
 import { query } from "@shared/config/db.js";
-import { DomainError } from "@core/domain/errors/DomainError.js";
 
 export interface CreateModuleInput {
   courseId: number;

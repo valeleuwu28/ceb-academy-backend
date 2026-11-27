@@ -132,11 +132,6 @@ const createOption = makeCreateOption(adminQuizRepo);
 const updateOption = makeUpdateOption(adminQuizRepo);
 const deleteOption = makeDeleteOption(adminQuizRepo);
 
-function requireAdmin(req: Request) {
-  if (!req.user) throw new AuthError("No autenticado");
-  return req.user;
-}
-
 export const adminController = {
   // ============ STATS ============
   stats: asyncHandler(async (req: Request, res: Response) => {

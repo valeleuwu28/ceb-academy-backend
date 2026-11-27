@@ -4,14 +4,12 @@ import type { Quiz } from "@core/domain/entities/Quiz.js";
 import { NotFoundError } from "@core/domain/errors/NotFoundError.js";
 import { DomainError } from "@core/domain/errors/DomainError.js";
 import { query } from "@shared/config/db.js";
-import { PostgresProgressRepository } from "@features/progress/infrastructure/PostgresProgressRepository";
 
 const QUESTIONS_PER_ATTEMPT = 10;
 
 export function makeStartQuiz(
   quizRepo: QuizRepository,
   enrollmentRepo: EnrollmentRepository,
-  progressRepo: PostgresProgressRepository,
 ) {
   return async (userId: number, moduleId: number): Promise<Quiz> => {
     // 1. Verificar que el usuario esté inscrito en el curso
