@@ -43,9 +43,28 @@ export function createApp() {
   );
 
   // CORS
+  const allowedOrigins = env.CORS_ORIGIN.split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: env.CORS_ORIGIN.split(",").map((s) => s.trim()),
+      origin: (origin, callback) => {
+        if (!origin) {
+          return callback(null, true);
+        }
+
+        const isVercelPreview =
+          /^https:\/\/ceb-academy-frontend-[a-z0-9]+-valeleuwu28s-projects\.vercel\.app$/.test(
+            origin,
+          );
+
+        if (allowedOrigins.includes(origin) || isVercelPreview) {
+          return callback(null, true);
+        }
+
+        return callback(new Error("Origen no permitido por CORS"));
+      },
       credentials: true,
     }),
   );
